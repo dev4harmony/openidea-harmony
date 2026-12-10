@@ -1,0 +1,30 @@
+# ArkTS / HarmonyOS 插件清单。
+# 插件包根目录：openidea-plugin check . / pack .
+# 字段说明：https://openidea.sh/zh/plugins/manifest
+id = "dev4harmony.harmony"
+name = "Harmony"
+version = "0.1.0"
+description = "HarmonyOS 开发支持。当前提供 ArkTS 语言能力（.ets 识别、补全、诊断、导航），后续逐步覆盖运行、构建与日志等功能。"
+authors = ["qshh"]
+license = "MIT"
+
+# 插件市场分类；语言类插件使用 languages。
+categories = ["languages"]
+
+# 插件 API 版本。`icon` / `icon-dark` 从 1.2 起可用。
+engines.openidea = "^1.2"
+
+# 插件图标：设置 › 插件 等处显示。
+icon = "icons/ets.svg"
+icon-dark = "icons/ets_dark.svg"
+
+# 纯数据贡献：不需要 wasm 组件，因而不声明 wasm 字段。
+[[contributes.languages]]
+path = "languages/arkts.toml"
+
+# .ets 文件图标，无论用户使用哪个图标主题都生效（用户自己的文件类型图标优先）。
+[[contributes.fileIcons]]
+id = "ets"
+patterns = ["*.ets"]
+icon = "icons/ets.svg"
+iconDark = "icons/ets_dark.svg"

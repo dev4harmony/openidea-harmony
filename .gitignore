@@ -1,0 +1,17 @@
+# 依赖与构建产物
+node_modules/
+dist/
+target/
+*.oiplugin
+
+# 发布产物
+market/
+
+# 本机与编辑器
+.DS_Store
+*.log
+.idea/
+
+# 临时文件
+tmp/
+*.tmp

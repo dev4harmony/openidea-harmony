@@ -1,0 +1,47 @@
+# ArkTS 语言定义。格式见 https://openidea.sh/zh/languages/adding
+#
+# 说明：
+# - id 必须是 ets：@arkts/language-server 只处理 languageId 为 ets / typescript 的文档，
+#   写成别的 id 会导致没有诊断、跳转和悬停。
+# - ArkTS 没有内置 tree-sitter 语法，这里借用 TypeScript 的语法做大纲与折叠；
+#   若后续需要更准确的高亮/结构，可在插件里增加 Rust syntax-provider。
+# - ui-mode 使用 CodeMirror 的 TypeScript 模式，保证即时高亮。
+id = "ets"
+name = "ArkTS"
+extensions = ["ets"]
+line-comment = "//"
+block-comment = ["/*", "*/"]
+indent = { tab-size = 2, insert-spaces = true }
+ui-mode = "TypeScript"
+tree-sitter = "typescript"
+scratch-template = '''
+@Entry
+@Component
+struct Index {
+  build() {
+    $END$
+  }
+}
+'''
+
+# 插件语言没有自己的 ui-mode 时缩进规则才生效，这里只声明自动配对引号。
+[editing]
+pairs = ["'", '"']
+
+# 语言服务器。command 先在 IDE 工具目录查找，再查 PATH；
+# 每个服务器命令都会自动变成一个可选的 process:<program> 权限。
+#
+# 这里启动的是本项目的代理 arkts-lsp-proxy，而不是 ets-language-server 本身：
+# 代理在 LSP 握手时探测 HarmonyOS SDK 路径并注入 initializationOptions.ets，
+# 所以语言定义里不需要（也不应该）写死任何本机路径。
+[[language-servers]]
+name = "ets-language-server"
+command = "arkts-lsp-proxy"
+args = ["--stdio"]
+root-markers = ["build-profile.json5", "oh-package.json5", "hvigorfile.ts", "oh-package.json"]
+install-hint = "npm i -g @arkts/language-server，并安装 arkts-lsp-proxy（执行 npm run setup）"
+
+# 注意：代理只补缺失的键。若某台机器需要固定路径，可在
+# 设置 › 语言和框架 › 语言服务器 › ets-language-server › 初始化选项 里覆盖：
+#   { "ets": { "sdkPath": "...", "hmsPath": "..." } }
+
