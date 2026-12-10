@@ -54,7 +54,7 @@ arkts-lsp-proxy --print-sdk
 2. `DEVECO_CLI_CLT_PATH`
 3. `DEVECO_HOME`
 4. `DEVECO_PATH`
-5. 按平台自动探测，macOS 优先 DevEco Studio 自带 SDK
+5. 按平台自动探测：macOS 优先 `~/Library/OpenHarmony/Sdk`，DevEco 自带 SDK 作为兜底
 
 - 有效 SDK 必须包含 `ets/build-tools/ets-loader/tsconfig.json`。
 - 同级存在 `hms` 目录时，会一并作为 `hmsPath` 注入。

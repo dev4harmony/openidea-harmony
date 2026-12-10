@@ -100,11 +100,12 @@ function sdkUnder(base, platform) {
 export function autoDetectBases(env = process.env, platform = process.platform) {
   const bases = [];
   if (platform === 'darwin') {
-    // 优先 DevEco Studio 自带 SDK，其次用户用 SDK Manager 安装的目录。
-    bases.push('/Applications/DevEco-Studio.app/Contents/sdk');
-    bases.push('/Applications/DevEco-Studio.app/Contents/sdk/default');
+    // 优先 SDK Manager 安装目录。DevEco 自带 SDK 的目录名是 openharmony，
+    // 会让语言服务器进入 kit 重写分支，导致 @kit.* 无法跳转。
     bases.push(join(homedir(), 'Library', 'OpenHarmony', 'Sdk'));
     bases.push(join(homedir(), 'Library', 'Huawei', 'Sdk'));
+    bases.push('/Applications/DevEco-Studio.app/Contents/sdk');
+    bases.push('/Applications/DevEco-Studio.app/Contents/sdk/default');
   } else if (platform === 'win32') {
     const localAppData = env.LOCALAPPDATA || join(homedir(), 'AppData', 'Local');
     bases.push(join(localAppData, 'OpenHarmony', 'Sdk'));

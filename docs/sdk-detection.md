@@ -41,10 +41,13 @@ ArkTS 语言服务器（`@arkts/language-server`）启动时必须拿到 Harmony
 
 ### macOS
 
-1. `/Applications/DevEco-Studio.app/Contents/sdk/default/openharmony`（DevEco 自带 SDK 优先）
-2. `/Applications/DevEco-Studio.app/Contents/sdk/default`
-3. `~/Library/OpenHarmony/Sdk/<version>`
-4. `~/Library/Huawei/Sdk/<version>`
+1. `~/Library/OpenHarmony/Sdk/<version>`
+2. `~/Library/Huawei/Sdk/<version>`
+3. `/Applications/DevEco-Studio.app/Contents/sdk/default/openharmony`
+4. `/Applications/DevEco-Studio.app/Contents/sdk/default`
+
+DevEco 自带 SDK 排在后面：它的目录名是 `openharmony`，会让语言服务器进入 kit 重写分支，
+导致 `@kit.*` 无法跳转定义。
 
 ### Windows
 
