@@ -1,0 +1,5 @@
+{
+  "name": "ohos-sample",
+  "version": "1.0.0",
+  "description": "用于 ArkTS 语言插件冒烟测试的最小工程。"
+}
