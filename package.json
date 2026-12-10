@@ -1,0 +1,15 @@
+{
+  "name": "openidea-harmony",
+  "private": true,
+  "description": "OpenIDEA 的 HarmonyOS / ArkTS 插件，仓库根目录即插件包",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "lsp:install": "node scripts/install-lsp.mjs",
+    "proxy:install": "npm install -g ./proxy",
+    "proxy:test": "node --test proxy/test/detect.test.mjs",
+    "test:lsp": "node tests/lsp-smoke.mjs",
+    "test:features": "node tests/lsp-features.mjs",
+    "test:proxy": "node tests/lsp-proxy.mjs",
+    "check": "openidea-plugin check ."
+  }
+}
