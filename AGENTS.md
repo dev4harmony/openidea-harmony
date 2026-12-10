@@ -23,7 +23,7 @@ OpenIDEA 的 HarmonyOS / ArkTS 插件，不引用本目录之外的任何文件�
 | `tests/lsp-features.mjs` | 诊断 / 跳转 / 悬停 / 符号 |
 | `tests/lsp-proxy.mjs` | 经代理的端到端验证 |
 | `tests/fixtures/ohos-sample/` | 手工验收样例工程 |
-| `.agents/` | 开发角色与技能定义 |
+| `.agents/skills/` | 开发技能定义 |
 
 ## 关键命令
 
@@ -50,9 +50,8 @@ openidea-plugin link .
 
 ## AI 协作
 
-- 角色与技能定义在 `.agents/`：`plugin-developer`、`plugin-tester` 与两个技能。
+- 技能定义在 `.agents/skills/`：`openidea-plugin-dev`（开发）与 `openidea-plugin-test`（测试）。
 - 开发流程：改清单/语言定义 → `npm run check` → `npm run test:lsp` / `test:features` / `test:proxy` → IDE 内重载验收。
-- 编排角色不直接改业务文件，按职责派发。
 
 ## 文档流
 

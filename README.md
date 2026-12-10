@@ -84,7 +84,7 @@ npm run check        # 校验插件包
 | `docs/sdk-detection.md` | SDK 解析规则 |
 | `scripts/` | 安装与自检脚本 |
 | `tests/` | 协议测试与样例工程 |
-| `.agents/` | 开发角色与技能（知识库） |
+| `.agents/skills/` | 开发技能 |
 
 ## 发布
 
